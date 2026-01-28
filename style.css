@@ -1,0 +1,215 @@
+/* ================= GOOGLE FONTS ================= */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=DM+Sans:wght@400;500;600&display=swap');
+
+/* ================= COLOR VARIABLES ================= */
+:root {
+  --bg-main: #F1E7EE;
+  --bg-alt: #E3D6E6;
+  --top-bar: #9B82B3;
+
+  --task-odd: #E3D6E6;
+  --task-even: #B5A6CC;
+
+  --accent: #9B82B3;
+  --text-dark: #2E2E2E;
+  --white: #FFFFFF;
+}
+
+/* ================= GLOBAL ================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: linear-gradient(180deg, var(--bg-main), var(--bg-alt));
+  color: var(--text-dark);
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ===== Background Text ===== */
+body::before {
+  content: "Plan your day here!";
+  position: fixed;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  color: var(--accent);
+  opacity: 0.08;
+  z-index: 0;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ================= APP ================= */
+.app {
+  max-width: 480px;
+  margin: auto;
+  position: relative;
+  z-index: 1;
+  padding-bottom: 40px;
+}
+
+/* ================= TOP BAR ================= */
+.top-bar {
+  position: sticky;
+  top: 0;
+  background: var(--top-bar);
+  padding: 18px 16px 22px;
+  z-index: 10;
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+.top-bar h1 {
+  font-family: 'Playfair Display', serif;
+  text-align: center;
+  margin-bottom: 14px;
+  font-size: 2rem;
+}
+
+/* ================= ADD BAR ================= */
+.add-bar {
+  display: flex;
+  background: var(--bg-alt);
+  border-radius: 22px;
+  padding: 10px 12px;
+  border: 2px solid var(--accent);
+}
+
+.add-bar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  background: transparent;
+  color: var(--text-dark);
+}
+
+.add-bar input::placeholder {
+  color: #6b5c73;
+}
+
+/* ================= ADD BUTTON ================= */
+.add-bar button {
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  width: 42px;
+  height: 42px;
+  font-size: 22px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.add-bar button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgba(155,130,179,0.6);
+}
+
+/* ================= DATE & TIME ================= */
+.datetime {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+}
+
+.datetime input,
+.datetime button {
+  flex: 1;
+  padding: 10px;
+  border-radius: 18px;
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.datetime input {
+  background: var(--white);
+  color: var(--text-dark);
+}
+
+.datetime button {
+  background: var(--accent);
+  color: var(--white);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.datetime button:hover {
+  background: #8a6aa6;
+}
+
+/* ================= TASK LIST ================= */
+.task-list {
+  padding: 18px;
+}
+
+/* ================= TASK CARD ================= */
+.task {
+  padding: 14px 16px;
+  border-radius: 22px;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.task:nth-child(odd) {
+  background: var(--task-odd);
+}
+
+.task:nth-child(even) {
+  background: var(--task-even);
+}
+
+.task:hover {
+  transform: translateY(-2px);
+}
+
+/* ================= TASK CONTENT ================= */
+.task-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.task-text {
+  flex: 1;
+  font-weight: 500;
+}
+
+.task-text.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.task-meta {
+  font-size: 12px;
+  margin-top: 6px;
+  opacity: 0.75;
+}
+
+/* ================= HIDDEN ================= */
+.hidden {
+  display: none;
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 480px) {
+  body::before {
+    font-size: 28px;
+  }
+
+  .datetime {
+    flex-direction: column;
+  }
+
+  .top-bar h1 {
+    font-size: 1.8rem;
+  }
+}

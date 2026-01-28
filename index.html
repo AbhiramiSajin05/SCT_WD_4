@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <h1>To-Do</h1>
+
+    <div class="add-bar">
+      <input type="text" id="taskInput" placeholder="Add a new task..." />
+      <button id="addBtn">+</button>
+    </div>
+
+    <div class="datetime hidden" id="dateTimeBox">
+      <input type="date" id="dateInput" />
+      <input type="time" id="timeInput" />
+      <button onclick="saveTask()">Save</button>
+    </div>
+  </div>
+
+  <!-- TASK LIST -->
+  <div class="task-list" id="taskList"></div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
